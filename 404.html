@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · voidnpe</title>
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#1a0b2e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4ecff" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/p100.css" />
+    <script type="module" src="/assets/p100.js"></script>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <svg class="sun" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="sun-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffb96" />
+            <stop offset=".55" stop-color="#ff71ce" />
+            <stop offset="1" stop-color="#b967ff" />
+          </linearGradient>
+          <mask id="sun-stripes">
+            <rect width="200" height="200" fill="#fff" />
+            <rect y="112" width="200" height="5" fill="#000" />
+            <rect y="130" width="200" height="8" fill="#000" />
+            <rect y="149" width="200" height="11" fill="#000" />
+            <rect y="170" width="200" height="14" fill="#000" />
+            <rect y="192" width="200" height="8" fill="#000" />
+          </mask>
+        </defs>
+        <circle cx="100" cy="100" r="100" fill="url(#sun-fill)" mask="url(#sun-stripes)" />
+      </svg>
+      <div class="floor"><i></i></div>
+    </div>
+    <canvas class="gl-scene" aria-hidden="true"></canvas>
+
+    <div class="tt">
+      <header class="hdr">
+        <span class="search" aria-hidden="true">P404</span>
+        <span>VOIDNPE</span>
+        <b>404</b>
+        <span class="clock" hidden></span>
+      </header>
+
+      <main>
+        <div class="sun-gap" aria-hidden="true"></div>
+        <h1 class="big">P404</h1>
+        <p class="kana" lang="ja" aria-hidden="true">ヴォイド・テレビ</p>
+        <p class="lost">PAGE NOT FOUND. This page is not on the service. Try <a href="/" data-page="100">100</a>, the index.</p>
+
+        <p class="vh keys-note" hidden>
+          Remote control: type 100 to go back to the index, or press R, G, Y or B to open a
+          Fastext page. These keys do nothing while you type in a text field.
+        </p>
+        <p class="vh" role="status" aria-live="polite"></p>
+      </main>
+
+      <footer class="foot">
+        <p>Not affiliated with Samsung or NuvioMedia.</p>
+      </footer>
+    </div>
+
+    <nav class="fastext" aria-label="Fastext">
+      <a class="r" href="https://github.com/tizenshelf" data-key="r">TizenShelf</a>
+      <a class="g" href="https://github.com/voidnpe/NuvioTVSmart" data-key="g">Nuvio fork</a>
+      <a class="y" href="https://github.com/tizenshelf/tv-harness" data-key="y">tv-harness</a>
+      <a class="b" href="https://github.com/voidnpe" data-key="b">Say hi</a>
+    </nav>
+  </body>
+</html>

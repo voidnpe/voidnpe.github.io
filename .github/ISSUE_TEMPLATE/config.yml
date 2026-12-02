@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A problem with TizenShelf
+    url: https://github.com/tizenshelf/tizenshelf/issues/new/choose
+    about: The store, the installer or the docs of TizenShelf.
+  - name: Report a security vulnerability
+    url: https://github.com/tizenshelf/tizenshelf/security/advisories/new
+    about: Report vulnerabilities privately, never in a public issue. Name this site in the report.

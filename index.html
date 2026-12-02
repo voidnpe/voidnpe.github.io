@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>voidnpe · P100</title>
+    <meta name="description" content="voidnpe builds free software for Samsung TVs: TizenShelf, a Nuvio fork and tv-harness." />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#1a0b2e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4ecff" media="(prefers-color-scheme: light)" />
+    <meta property="og:title" content="voidnpe · P100" />
+    <meta property="og:description" content="Free software for Samsung TVs: TizenShelf, a Nuvio fork and tv-harness." />
+    <meta property="og:image" content="https://voidnpe.github.io/assets/og.png" />
+    <meta property="og:url" content="https://voidnpe.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/p100.css" />
+    <script type="module" src="/assets/p100.js"></script>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <svg class="sun" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="sun-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffb96" />
+            <stop offset=".55" stop-color="#ff71ce" />
+            <stop offset="1" stop-color="#b967ff" />
+          </linearGradient>
+          <mask id="sun-stripes">
+            <rect width="200" height="200" fill="#fff" />
+            <rect y="112" width="200" height="5" fill="#000" />
+            <rect y="130" width="200" height="8" fill="#000" />
+            <rect y="149" width="200" height="11" fill="#000" />
+            <rect y="170" width="200" height="14" fill="#000" />
+            <rect y="192" width="200" height="8" fill="#000" />
+          </mask>
+        </defs>
+        <circle cx="100" cy="100" r="100" fill="url(#sun-fill)" mask="url(#sun-stripes)" />
+      </svg>
+      <div class="floor"><i></i></div>
+    </div>
+    <canvas class="gl-scene" aria-hidden="true"></canvas>
+
+    <a class="skip" href="#index">Skip to the page index</a>
+
+    <div class="tt">
+      <header class="hdr">
+        <span class="search" aria-hidden="true">P100</span>
+        <span>VOIDNPE</span>
+        <b>100</b>
+        <span class="clock" hidden></span>
+      </header>
+
+      <main>
+        <div class="sun-gap" aria-hidden="true"></div>
+        <h1 class="big" data-text="VOIDNPE">VOIDNPE</h1>
+        <p class="kana" lang="ja" aria-hidden="true">ヴォイド・テレビ</p>
+        <p class="hello">
+          Hi! I'm voidnpe. I wanted my Samsung TV to run the apps I like without a fight, so I
+          started <a class="sub" href="https://tizenshelf.github.io/tizenshelf/">TizenShelf</a>: a free app store for Tizen TVs. It's still young and there's lots
+          to do. Help is very welcome, even if you only own the TV.
+        </p>
+
+        <h2 class="vh" id="index">Page index</h2>
+        <ul class="idx" aria-labelledby="index">
+          <li>
+            <a href="https://github.com/tizenshelf" data-page="101">
+              <span class="nm">TizenShelf</span><span class="dots"></span><span class="pg">101</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/voidnpe/NuvioTVSmart" data-page="102">
+              <span class="nm">Nuvio fork</span><span class="dots"></span><span class="pg">102</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/tizenshelf/tv-harness" data-page="103">
+              <span class="nm">tv-harness</span><span class="dots"></span><span class="pg">103</span>
+            </a>
+          </li>
+          <li class="hi">
+            <a href="https://github.com/voidnpe" data-page="199">
+              <span class="nm">Say hi on GitHub</span><span class="dots"></span><span class="pg">199</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="vh keys-note" hidden>
+          Remote control: type a page number, 101, 102, 103 or 199, or press R, G, Y or B, to open
+          that page. These keys do nothing while you type in a text field.
+        </p>
+        <p class="vh" role="status" aria-live="polite"></p>
+      </main>
+
+      <footer class="foot">
+        <p>Not affiliated with Samsung or NuvioMedia.</p>
+        <p><button class="motion" type="button" aria-pressed="false" hidden></button></p>
+      </footer>
+    </div>
+
+    <nav class="fastext" aria-label="Fastext">
+      <a class="r" href="https://github.com/tizenshelf" data-key="r">TizenShelf</a>
+      <a class="g" href="https://github.com/voidnpe/NuvioTVSmart" data-key="g">Nuvio fork</a>
+      <a class="y" href="https://github.com/tizenshelf/tv-harness" data-key="y">tv-harness</a>
+      <a class="b" href="https://github.com/voidnpe" data-key="b">Say hi</a>
+    </nav>
+  </body>
+</html>

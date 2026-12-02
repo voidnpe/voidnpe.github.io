@@ -1,0 +1,292 @@
+/* P100: a teletext service seen on a TV at dusk (dark) or dawn (light). */
+
+@font-face {
+  font-family: "VT323";
+  font-display: swap;
+  src: url("fonts/vt323.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Kana";
+  font-display: swap;
+  src: url("fonts/kana.woff") format("woff");
+  unicode-range: U+30A0-30FF;
+}
+
+:root {
+  color-scheme: dark;
+  --sky: #1a0b2e;
+  --sky-low: #52146a;
+  --floor: #2d0b4a;
+  --panel: rgba(26, 11, 46, 0.9);
+  --ink: #f4eaff;
+  --dim: #cdbbec;
+  --yellow: #fffb96;
+  --cyan: #01cdfe;
+  --mint: #05ffa1;
+  --pink: #ff71ce;
+  --line: #ff71ce;
+  --key-ink: #1a0b2e;
+  --focus: #ffffff;
+  --fs: clamp(18px, min(2.2vw, 2.95svh), 34px);
+  --gutter: clamp(16px, 7.6vw, 110px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --sky: #f4ecff;
+    --sky-low: #ffd3e8;
+    --floor: #f1ddff;
+    --panel: rgba(244, 236, 255, 0.92);
+    --ink: #2a1145;
+    --dim: #4b3468;
+    --yellow: #6e4300;
+    --cyan: #005f7a;
+    --mint: #006842;
+    --pink: #9c1268;
+    --line: #e04fb4;
+    --focus: #2a1145;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--sky);
+  color: var(--ink);
+  font: 400 var(--fs) / 1.15 "VT323", "Kana", ui-monospace, "DejaVu Sans Mono", monospace;
+  scroll-padding-bottom: 3.5em;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body { min-height: 100svh; padding-bottom: calc(2.2em + 24px); }
+/* Left-weighted scrim keeps text at AA over the scene without a slab. */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, var(--panel) 0, var(--panel) calc(var(--gutter) + 44ch), transparent calc(var(--gutter) + 62ch));
+}
+
+::selection { background: var(--cyan); color: var(--sky); }
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.vh {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip {
+  position: absolute; left: var(--gutter); top: 8px; z-index: 3;
+  padding: 0 0.5ch; background: var(--yellow); color: var(--sky);
+  transform: translateY(-200%);
+}
+.skip:focus-visible { transform: none; }
+
+/* Scene: static fallback, replaced by the WebGL canvas when it draws. */
+.scene, .gl-scene { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.scene { background: linear-gradient(var(--sky) 35%, var(--sky-low) 64%); }
+.gl-scene { display: block; opacity: 0; }
+.gl .gl-scene { opacity: 1; }
+.gl .scene > * { visibility: hidden; }
+
+.sun {
+  position: absolute;
+  width: min(29vw, 47svh);
+  right: 10vw;
+  bottom: calc(36svh + 4svh);
+}
+.floor {
+  position: absolute; left: -20%; right: -20%; bottom: 0; height: 36svh;
+  background: linear-gradient(var(--sky-low), var(--floor));
+  perspective: 300px; overflow: hidden;
+}
+.floor i {
+  position: absolute; inset: -100% 0 0;
+  transform: rotateX(62deg); transform-origin: bottom;
+  background:
+    repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 80px),
+    repeating-linear-gradient(0deg, var(--line) 0 2px, transparent 2px 60px);
+}
+
+/* The 40-column page. */
+.tt {
+  width: calc(40ch + 2ch);
+  max-width: calc(100vw - 2 * 16px);
+  margin-left: calc(var(--gutter) - 1ch);
+  padding: 1.2em 1ch 1em;
+}
+
+.hdr { display: flex; justify-content: space-between; gap: 1ch; color: var(--cyan); white-space: nowrap; }
+.hdr b { font-weight: 400; color: var(--yellow); }
+.search.typing { color: var(--sky); background: var(--yellow); }
+
+.big {
+  margin-top: 0.15em;
+  font-size: 6.6em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  background: linear-gradient(var(--cyan) 25%, var(--pink) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: scaleY(1.3);
+  transform-origin: top;
+  margin-bottom: 0.3em;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+
+.kana {
+  color: var(--pink);
+  font-family: "Kana", "VT323", sans-serif;
+  font-size: 0.95em;
+  letter-spacing: 0.35em;
+  margin-bottom: 0.8em;
+}
+
+.hello { color: var(--yellow); max-width: 40ch; margin-bottom: 1em; }
+.hello .sub { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.hello .sub:hover { color: var(--sky); background: var(--yellow); }
+
+.idx { list-style: none; }
+.idx li { margin-bottom: 0.2em; }
+.idx > li > a { display: flex; align-items: baseline; color: var(--cyan); }
+.idx .hi > a { color: var(--pink); }
+.idx .dots {
+  flex: 1; min-width: 2ch; margin: 0 1ch; height: 0.15em;
+  background: radial-gradient(circle, currentColor 35%, transparent 40%) 0 0 / 1ch 100% repeat-x;
+  opacity: 0.55;
+}
+.idx .pg { color: var(--mint); }
+.idx > li > a:is(:hover, :focus-visible) .nm { color: var(--sky); background: var(--cyan); }
+.idx .hi > a:is(:hover, :focus-visible) .nm { background: var(--pink); }
+.idx .sub { color: var(--cyan); text-decoration: underline; text-underline-offset: 0.15em; }
+.idx .sub:hover { color: var(--sky); background: var(--cyan); text-decoration: none; }
+
+.foot { margin-top: 1em; color: var(--dim); }
+
+/* Fastext: the four coloured keys. */
+.fastext {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  padding: 0 calc(var(--gutter) - 1ch) 12px;
+}
+.fastext a {
+  padding: 0.2em 1ch; color: var(--key-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  outline-offset: -5px;
+}
+.fastext a:focus-visible { outline: 3px solid var(--key-ink); }
+.fastext a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.fastext .r { background: #ff71ce; }
+.fastext .g { background: #05ffa1; }
+.fastext .y { background: #fffb96; }
+.fastext .b { background: #01cdfe; }
+
+.sun-gap { display: none; }
+
+/* 404 */
+.lost { margin: 0.6em 0 1em; color: var(--yellow); }
+.lost a { color: var(--mint); text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* VHS tear on page change. */
+.tear .tt { animation: tear 280ms steps(6) both; }
+@keyframes tear {
+  0% { transform: translateX(0); clip-path: inset(0); }
+  20% { transform: translateX(-1.5ch) skewX(-6deg); clip-path: inset(10% 0 40% 0); }
+  40% { transform: translateX(2ch); clip-path: inset(45% 0 5% 0); }
+  60% { transform: translateX(-0.5ch) skewX(4deg); clip-path: inset(0 0 60% 0); }
+  80% { transform: translateX(1ch); opacity: 0.6; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* Vapor motion: the set powers on, the title glitches now and then, the subtitle flickers,
+   index rows glow. All of it stops with reduced motion. */
+@keyframes power-on {
+  0% { transform: scale(1, 0.004); filter: brightness(6); opacity: 1; }
+  45% { transform: scale(1, 0.004); filter: brightness(6); }
+  70% { transform: scale(1, 1.04); filter: brightness(2); }
+  100% { transform: none; filter: none; }
+}
+body { animation: power-on 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transform-origin: 50% 50svh; }
+.big { position: relative; }
+.big::before, .big::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: currentColor;
+  pointer-events: none;
+  opacity: 0;
+  animation: glitch 7s steps(1) 2.5s infinite;
+}
+.big::before { color: var(--pink); }
+.big::after { color: var(--cyan); animation-delay: 2.56s; }
+@keyframes glitch {
+  0% { opacity: 0.85; transform: translateX(-0.06em); clip-path: inset(12% 0 58% 0); }
+  1% { transform: translateX(0.08em); clip-path: inset(60% 0 8% 0); }
+  2% { transform: translateX(-0.03em); clip-path: inset(35% 0 40% 0); }
+  3%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+}
+.kana { animation: flicker 9s linear 3s infinite; }
+@keyframes flicker {
+  0%, 96%, 98%, 100% { opacity: 1; }
+  97%, 99% { opacity: 0.35; }
+}
+.idx > li > a .nm { transition: text-shadow 160ms; }
+.idx > li > a:is(:hover, :focus-visible) .nm { text-shadow: 0 0 0.5em currentColor; }
+.idx > li > a:is(:hover, :focus-visible) .pg { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.fastext a { transition: filter 160ms, transform 160ms; }
+.fastext a:is(:hover, :focus-visible) { filter: brightness(1.15) drop-shadow(0 0 0.6em currentColor); transform: translateY(-2px); }
+
+.booted body { animation: none; }
+.motion {
+  font: inherit; color: var(--dim); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 0.15em;
+}
+.motion:hover { color: var(--ink); }
+.motion:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Phone and portrait: sun above, index below, keys stay. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  :root { --fs: clamp(19px, 5.4vw, 30px); --gutter: 16px; }
+  body::after { display: none; }
+  .tt { width: auto; max-width: none; margin: 0; padding: 0.6em 16px 1em; background: none; }
+  .hdr { padding: 0 0 0.4em; }
+  .sun { width: min(64vw, 40svh); right: auto; left: 50%; transform: translateX(-50%); bottom: auto; top: calc(2.2em + 2svh); }
+  .floor { height: 48svh; }
+  .sun-gap { display: block; height: min(64vw, 40svh); }
+  .scene { background: linear-gradient(var(--sky) 25%, var(--sky-low) 52%); }
+  main, .foot { background: linear-gradient(transparent var(--gap), var(--panel) var(--gap)); margin: 0 -16px; padding: 0 16px; }
+  main { --gap: min(64vw, 40svh); }
+  .foot { --gap: 0px; }
+  .big { margin-top: 0; padding-top: 0.1em; font-size: 3.2em; transform: scaleY(1.4); margin-bottom: 0.4em; }
+  .kana { margin-bottom: 0; padding-bottom: 0.6em; }
+  .hello { margin-bottom: 0; padding-bottom: 1em; max-width: none; }
+  .idx { padding-bottom: 0.5em; }
+  .foot { margin-top: 0; padding-bottom: 1em; }
+  .fastext { padding: 0; }
+  .fastext a { padding: 0.35em 0.6ch; text-align: center; font-size: 0.9em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.motion-on) .tear .tt { animation: none; }
+  :root:not(.motion-on) body,
+  :root:not(.motion-on) .big::before,
+  :root:not(.motion-on) .big::after,
+  :root:not(.motion-on) .kana,
+  :root:not(.motion-on) .idx a .pg { animation: none !important; }
+  :root:not(.motion-on) :is(.fastext a, .idx a .nm) { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .big::before, .big::after { display: none; }
+  .big { background: none; -webkit-text-fill-color: CanvasText; color: CanvasText; }
+  .scene, .gl-scene { display: none; }
+  .fastext a { border: 2px solid LinkText; }
+}
